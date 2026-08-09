@@ -6,6 +6,7 @@ import { loadExternalResource } from '@/lib/utils'
 import { useEffect, useState } from 'react'
 import CONFIG from '../config'
 import NavButtonGroup from './NavButtonGroup'
+import Skills from './Skills'
 
 let wrapperTop = 0
 
@@ -63,20 +64,51 @@ const Hero = props => {
       id='header'
       style={{ zIndex: 1 }}
       className='w-full h-screen relative bg-black'>
-      <div className='text-white absolute bottom-0 flex flex-col h-full items-center justify-center w-full '>
-        {/* 站点标题 */}
-        <div className='font-bold text-4xl md:text-5xl shadow-text'>
-          {siteInfo?.title || siteConfig('TITLE')}
+      <div className='text-white absolute p-4 bottom-0 flex flex-col h-full items-center justify-center w-full backdrop-blur-sm'>
+        <div className='flex gap-8 max-[640px]:flex-col md:max-w-screen-md lg:max-w-screen-lg lg:px-16 justify-between'>
+          {/* 头像 */}
+          <div className='max-h-[150px] max-[640px]:self-center'>
+            <LazyImage
+              src={siteInfo?.icon}
+              alt={siteConfig('AUTHOR')}
+              height={200}
+              width={200}
+              className='object-cover object-center rounded-full'
+            />
+          </div>
+          <div className='flex flex-col items-start justify-center w-full px-4'>
+            {/* 站点标题 */}
+            <div className='font-bold text-4xl md:text-5xl shadow-text text-center'>
+              {siteInfo?.title || siteConfig('TITLE')}
+            </div>
+            {/* 自我介绍 */}
+            <div className='my-2 items-center text-justify font-light shadow-text text-sm max-[640px]:text-xs max-w-'>
+              <p>
+                Full Stack Developer specializing in modern web technologies.
+                Expert in React, .NET Core, Node.js, TypeScript, and cloud
+                development. Love Teaching and tutoring in explaining complex
+                concepts with plain words. An eye for details and crazy for
+                asthetic in the design. Read my latest tech tutorials, project
+                insights, and programming tips on web development, and software
+                engineering best practices.
+              </p>
+            </div>
+          </div>
         </div>
-        {/* 站点欢迎语 */}
-        <div className='mt-2 h-12 items-center text-center font-light shadow-text text-lg'>
-          <span id='typed' />
+        {/* 技能图标 */}
+        <div className='flex flex-col items-start gap-2 mt-16 mx-4 backdrop-blur-sm md:max-w-screen-md lg:max-w-screen-lg lg:px-16'>
+          <Skills />
         </div>
 
+        {/* 站点欢迎语 */}
+        {/* <div className='mt-2 h-12 items-center text-center font-light shadow-text text-lg'>
+          <span id='typed' />
+        </div> */}
+
         {/* 首页导航大按钮 */}
-        {siteConfig('HEXO_HOME_NAV_BUTTONS', null, CONFIG) && (
+        {/* {siteConfig('HEXO_HOME_NAV_BUTTONS', null, CONFIG) && (
           <NavButtonGroup {...props} />
-        )}
+        )} */}
 
         {/* 滚动按钮 */}
         <div
