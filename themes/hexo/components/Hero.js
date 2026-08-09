@@ -89,8 +89,7 @@ const Hero = props => {
                 development. Love Teaching and tutoring in explaining complex
                 concepts with plain words. An eye for details and crazy for
                 asthetic in the design. Read my latest tech tutorials, project
-                insights, and programming tips on web development, and software
-                engineering best practices.
+                insights, and programming tips on software development.
               </p>
             </div>
           </div>
